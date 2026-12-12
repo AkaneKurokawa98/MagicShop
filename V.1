@@ -1,0 +1,121 @@
+using System;
+
+public class Program
+{
+    static void Main(string []args)
+    {
+        int bourse = 100;      // définit une bourse à 100
+       
+        Console.WriteLine($"Tu a {bourse} piece d'or.");
+
+        Console.WriteLine("\n");
+       
+        Client c1 = new Client();                                 //crer un client grace à l'objet
+        c1.All("Jean", "J'aimerai acheter un béozard",50, true);  //Lui attribut un nom, une requete, de l'argent, et si il veut vendre ou acheter.
+        c1.Montre();                                              // Affiche tout
+        bourse = c1.Answer(bourse);       
+        Console.WriteLine("\n");                                 // modifie la bourse en fontion de si le joueur qui oui ou non.
+        Console.WriteLine($"Tu a {bourse} piece d'or.");           // affiche tjrs la bourse quand le client part.
+       
+        Console.WriteLine("\n");
+
+        Client c2 = new Client();
+        c2.All("Margaret", "Veut tu m'acheter cette grenouille ?", 20, false);
+        c2.Montre();
+        bourse = c2.Answer(bourse);
+        Console.WriteLine("\n");
+        Console.WriteLine($"Tu a {bourse} piece d'or.");
+
+        Console.WriteLine("\n");
+       
+        Client c3 = new Client();
+        c3.All("Mao Mao", "J'ai des plantes médicinal. Veux-tu en acheter ?", 40, false);
+        c3.Montre();
+        bourse = c3.Answer(bourse);
+        Console.WriteLine("\n");
+        Console.WriteLine($"Tu a {bourse} piece d'or.");
+
+        Console.WriteLine("\n");
+       
+        Client c4 = new Client();
+        c4.All("Izuku", "Puis je acheter ces gants s'il vous plait ?", 35, true);
+        c4.Montre();
+        bourse = c4.Answer(bourse);
+        Console.WriteLine("\n");
+        Console.WriteLine($"Tu a {bourse} piece d'or.");
+    }
+
+
+
+
+
+
+
+    public class Client
+    {                             
+        string name;
+        string ask;
+        int money;               // définie les variable
+        bool why;
+        int mjoueur;
+       
+       
+        public void All(string nama, string aska, int monay, bool wha)
+        {
+            name = nama;
+            ask = aska;
+            money = monay;         // attribut les varible au client
+            why = wha;
+        }
+        public void Montre()
+        {
+            Console.WriteLine(name);
+            Console.WriteLine(ask);            // Montre tout ça au joueur
+            Console.WriteLine(money);
+        }
+        public int Answer(int boursa)
+        {
+            mjoueur = boursa;
+            Console.WriteLine("1.Accepter \n2.Refuser");   // Le joueur accepte ou reffuse
+            int yn = Convert.ToInt32(Console.ReadLine());
+           
+            if (yn == 1)
+            {
+                if (why == true)
+                {
+                    mjoueur = mjoueur + money;
+                }
+                else if (why == false)                      // Si dit oui (pour retirer ou ajouter de l'agent à la bourse)
+                {
+                    if (mjoueur > money)                  // vérif que le joueur a assez d'argent.
+                    {
+                        mjoueur = mjoueur - money;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Tu n'as pas d'argent.");
+                    }
+                }
+               
+            }
+            else
+            {
+                Console.WriteLine("Ah. Dommage.");     // Si dit non
+            }
+            Console.WriteLine("Au revoir.");
+
+            return mjoueur;
+           
+        }
+    }
+}
+
+/* OBJETIF :
+- Faire des journée avec plusieur client différent 
+- Certain client peuvent revenir si on leu a dit non 
+- Objet avec Malus et Bonus (pas tous)
+- améliore l'affichage 
+- bilan de journée
+- Ne peut pas acheter si n'a pas assez d'argent 
+- Vendre des objet acheter 
+*/
